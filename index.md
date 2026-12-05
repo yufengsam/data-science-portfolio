@@ -32,18 +32,37 @@ starting with a study of income and carbon emissions across 164 countries.
 CO₂ emissions per person, and how have per-capita emissions moved across income
 groups since 1990?
 
-[![Scatter plot of GDP per capita against CO2 per capita, 2022](assets/fig1_income_vs_emissions.png)](https://github.com/yufengsam/data-science-project)
+#### Income and emissions in 2022
 
-The analysis covers 164 countries in 2022. A log-log regression of CO₂ per capita
-on GDP per capita has a slope of 1.04 and an R² of 0.82, so income explains most
-— but not all — of the difference between countries. Using a 1990–2023 panel
-joined to World Bank income groups, I found that the population-weighted average
-fell by 23% in high-income countries while it rose by 132% in upper-middle-income
-countries. The largest country-level falls were in Estonia, Ukraine and Czechia;
-the largest rises in Trinidad and Tobago, Oman and Mongolia.
+[![Scatter plot of GDP per capita against CO₂ per capita across 164 countries in 2022](assets/fig1_income_vs_emissions.png)](https://github.com/yufengsam/data-science-project)
 
-The full write-up, code, data notes and two further figures are in the project
-repository.
+Across 164 countries, the log-log regression of CO₂ per capita on GDP per
+capita had a slope of 1.04 and an R² of 0.82. In this sample, a 1% higher GDP
+per capita was associated with about 1% higher CO₂ per capita.
+
+#### Emissions by income group, 1990–2023
+
+![Line chart showing population-weighted CO₂ per capita by income group](https://raw.githubusercontent.com/yufengsam/data-science-project/main/figures/fig2_income_group_trends.png)
+
+Population-weighted CO₂ per capita fell by 23% in the high-income group and
+rose by 132% in the upper-middle-income group between 1990 and 2023.
+
+#### Largest country-level changes, 1990–2023
+
+![Bar chart showing the largest increases and decreases in CO₂ per capita](https://raw.githubusercontent.com/yufengsam/data-science-project/main/figures/fig3_biggest_movers.png)
+
+Among countries with at least one million people in 1990, the largest
+decreases were in Estonia, Ukraine, and Czechia. The largest increases were
+in Trinidad and Tobago, Oman, and Mongolia.
+
+#### Limitations
+
+Territorial CO₂ counts emissions produced within a country's borders. The
+measure leaves out emissions generated abroad to make imported goods. The
+2022 regression shows an association between income and emissions. It cannot
+establish whether higher income causes higher emissions.
+
+The project repository contains the full write-up, code, and data notes.
 
 - **Repository:** [github.com/yufengsam/data-science-project](https://github.com/yufengsam/data-science-project)
 - **Status:** completed
@@ -59,4 +78,4 @@ This portfolio is growing. The next case study will be added here.
 Built with GitHub Pages. Source for this page:
 [data-science-portfolio](https://github.com/yufengsam/data-science-portfolio).
 
-*Last updated: October 2026.*
+*Last updated: December 2026.*
