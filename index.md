@@ -1,137 +1,89 @@
 ---
-layout: default
+layout: portfolio
 title: Yufeng Zhang — Data Science Portfolio
 ---
 
-<style>
-  .page-header {
-    color: #f3faf8;
-    background: #173c39;
-    border-bottom: 4px solid #67a89a;
-  }
+<section class="hero shell" id="project-showcase" aria-labelledby="income-co-and-the-last-three-decades">
+  <div class="hero-copy">
+    <p class="project-meta">Completed research <span aria-hidden="true">/</span> 1990–2023</p>
+    <h1 id="income-co-and-the-last-three-decades">Income, CO₂ and the last three decades</h1>
+    <p class="lead">How closely does income per person track CO₂ emissions per person? How have those emissions changed across income groups since 1990?</p>
+    <a class="button" href="https://github.com/yufengsam/data-science-project">View project repository <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+  </div>
 
-  .page-header .project-tagline { color: #e2f1ee; opacity: 1; }
-  .page-header .btn { color: #fff; border-color: #a9cec7; }
+  <figure class="hero-figure" id="income-and-emissions-in-2022">
+    <a class="chart-link" href="{{ '/assets/fig1_income_vs_emissions.png' | relative_url }}" aria-label="Open full-size income and emissions scatterplot">
+      <img src="{{ '/assets/fig1_income_vs_emissions.png' | relative_url }}" width="1612" height="1055" alt="The fitted line rises across 164 countries in 2022, with visible variation in CO₂ emissions among countries at similar income levels.">
+    </a>
+    <figcaption><strong>Income and emissions in 2022</strong><span>GDP and territorial CO₂ per person, shown on log scales.</span></figcaption>
+  </figure>
+</section>
 
-  .main-content { color: #263b3a; }
-  .main-content h1, .main-content h2,
-  .main-content h3, .main-content h4 { color: #173c39; }
-  .main-content h1, .main-content h2 { font-family: Georgia, serif; }
-  .main-content p { max-width: 70ch; }
-  .main-content a { color: #155d60; text-decoration: underline; }
+<section class="results" aria-labelledby="findings">
+  <div class="shell results-inner">
+    <h2 id="findings">Key findings</h2>
+    <dl class="metrics">
+      <div><dt>2022 regression fit</dt><dd>0.82 <small>R²</small></dd><dd>Log-log model across 164 countries</dd></div>
+      <div><dt>High-income countries</dt><dd>−23%</dd><dd>CO₂ per person, 1990–2023</dd></div>
+      <div><dt>Upper-middle-income countries</dt><dd>+132%</dd><dd>CO₂ per person, 1990–2023</dd></div>
+    </dl>
+  </div>
+</section>
 
-  .main-content a:focus-visible {
-    outline: 3px solid #176f72;
-    outline-offset: 4px;
-  }
+<section class="shell evidence" aria-labelledby="emissions-over-time">
+  <div class="section-intro">
+    <h2 id="emissions-over-time">Emissions over time</h2>
+    <p>Income groups moved in different directions. The country-level changes show how widely outcomes varied.</p>
+  </div>
 
-  .page-header a:focus-visible {
-    outline: 3px solid #f3faf8;
-    outline-offset: 4px;
-  }
+  <figure class="evidence-row" id="emissions-by-income-group-19902023">
+    <figcaption>
+      <h3>Trends by income group</h3>
+      <p>From 1990 to 2023, population-weighted emissions fell from 12.8 to 9.8 tonnes per person in the high-income group and rose from 2.6 to 6.0 in the upper-middle-income group.</p>
+    </figcaption>
+    <a class="chart-link" href="{{ '/assets/fig2_income_group_trends.png' | relative_url }}" aria-label="Open full-size income-group trend chart">
+      <img src="{{ '/assets/fig2_income_group_trends.png' | relative_url }}" width="1751" height="979" loading="lazy" alt="Line chart showing a decline in high-income emissions per person and an increase in upper-middle-income emissions per person from 1990 to 2023.">
+      <span class="chart-action">Open full-size chart <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+  </figure>
 
-  .portfolio-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem 1.25rem;
-    margin: 1.25rem 0 2.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #d3e2df;
-  }
+  <figure class="evidence-row" id="largest-country-level-changes-19902023">
+    <figcaption>
+      <h3>Largest country-level changes</h3>
+      <p>Among countries with at least one million people in 1990, Estonia, Ukraine, and Czechia saw the largest decreases through 2023. Trinidad and Tobago, Oman, and Mongolia saw the largest increases.</p>
+    </figcaption>
+    <a class="chart-link" href="{{ '/assets/fig3_biggest_movers.png' | relative_url }}" aria-label="Open full-size country changes chart">
+      <img src="{{ '/assets/fig3_biggest_movers.png' | relative_url }}" width="1608" height="1258" loading="lazy" alt="Diverging bar chart ranking the largest changes in CO₂ emissions per person, led by Estonia on the decrease side and Trinidad and Tobago on the increase side.">
+      <span class="chart-action">Open full-size chart <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+  </figure>
+</section>
 
-  .finding {
-    margin: 1.5rem 0;
-    padding: .9rem 1.15rem;
-    background: #eef6f3;
-    border-left: 4px solid #34796e;
-  }
+<section class="reading-notes" id="limitations" aria-labelledby="methods-heading">
+  <div class="shell notes-inner">
+    <div>
+      <h2 id="methods-heading">Methods and limitations</h2>
+      <p>I combined Our World in Data emissions and GDP with World Bank income groups. The fitted slope was 1.04, so 1% higher GDP per person was associated with about 1% higher CO₂ emissions per person in the 2022 sample.</p>
+      <a class="text-link" href="https://github.com/yufengsam/data-science-project#reproduce">See data, code, and reproduction steps <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+    <dl class="limitations">
+      <div><dt>Territorial emissions</dt><dd>The measure counts CO₂ produced within national borders. It leaves out emissions generated abroad to make imported goods.</dd></div>
+      <div><dt>Causality</dt><dd>The 2022 regression measures an association. It cannot establish whether higher income causes higher emissions.</dd></div>
+    </dl>
+  </div>
+</section>
 
-  .finding p { margin: 0; }
-
-  .project-figure { margin: .75rem 0 2rem; }
-  .project-figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid #d3e2df;
-  }
-
-  .project-figure figcaption {
-    max-width: 75ch;
-    margin-top: .65rem;
-    color: #425957;
-    font-size: .95rem;
-  }
-</style>
-
-# Yufeng Zhang
-
-*Data Science student at the University of Macau*
-
-I use Python to clean, explore, and visualize data. I document my methods so readers can check the findings and rerun the analysis.
-
-<nav class="portfolio-nav" aria-label="On this page">
-  <a href="#project-showcase">Featured project</a>
-  <a href="#limitations">Limitations</a>
-  <a href="#technical-skills">Technical skills</a>
-</nav>
-
-## Project showcase
-
-### Income, CO₂ and the last three decades
-
-*Completed · 1990–2023*
-
-How closely does income per person track CO₂ emissions per person, and how have those emissions changed across income groups since 1990?
-
-<div class="finding">
-  <p><strong>Key finding.</strong> Higher income was associated with higher CO₂ emissions per person across 164 countries in 2022. Over 1990–2023, population-weighted emissions per person fell 23% in the high-income group and rose 132% in the upper-middle-income group.</p>
-</div>
-
-[View project code, data notes, and run instructions on GitHub](https://github.com/yufengsam/data-science-project)
-
-#### Income and emissions in 2022
-
-<figure class="project-figure">
-  <a href="assets/fig1_income_vs_emissions.png" aria-label="Open the full-size 2022 income and emissions scatterplot">
-    <img src="assets/fig1_income_vs_emissions.png" width="1612" height="1055" alt="Scatterplot of GDP and CO₂ emissions per person across 164 countries. The fitted line slopes upward, with visible variation at similar income levels.">
-  </a>
-  <figcaption>The log-log regression had a slope of 1.04 and an R² of 0.82. A 1% higher GDP per person was associated with about 1% higher CO₂ emissions per person in this sample.</figcaption>
-</figure>
-
-#### Emissions by income group, 1990–2023
-
-<figure class="project-figure">
-  <a href="https://raw.githubusercontent.com/yufengsam/data-science-project/main/figures/fig2_income_group_trends.png" aria-label="Open the full-size income-group trends chart">
-    <img src="https://raw.githubusercontent.com/yufengsam/data-science-project/main/figures/fig2_income_group_trends.png" width="1751" height="979" alt="Line chart showing that high-income emissions per person fell while upper-middle-income emissions per person more than doubled." loading="lazy">
-  </a>
-  <figcaption>Population-weighted emissions fell from 12.8 to 9.8 tonnes per person in the high-income group and rose from 2.6 to 6.0 in the upper-middle-income group.</figcaption>
-</figure>
-
-#### Largest country-level changes, 1990–2023
-
-<figure class="project-figure">
-  <a href="https://raw.githubusercontent.com/yufengsam/data-science-project/main/figures/fig3_biggest_movers.png" aria-label="Open the full-size country changes chart">
-    <img src="https://raw.githubusercontent.com/yufengsam/data-science-project/main/figures/fig3_biggest_movers.png" width="1608" height="1258" alt="Bar chart ranking the largest increases and decreases in CO₂ emissions per person. Estonia had the largest decrease and Trinidad and Tobago had the largest increase." loading="lazy">
-  </a>
-  <figcaption>Among countries with at least one million people in 1990, Estonia, Ukraine, and Czechia had the largest decreases. Trinidad and Tobago, Oman, and Mongolia had the largest increases.</figcaption>
-</figure>
-
-#### Limitations
-
-- **Territorial emissions:** The measure counts CO₂ produced within national borders. It leaves out emissions generated abroad to make imported goods.
-- **Causality:** The 2022 regression measures an association. It cannot establish whether higher income causes higher emissions.
-
-## Technical skills
-
-- **Programming and version control:** Python, basic SQL, Git and GitHub
-- **Data preparation and analysis:** pandas, NumPy, data cleaning, missing-data handling, exploratory analysis
-- **Statistics:** Regression, hypothesis testing, model evaluation
-- **Visualization:** Matplotlib and chart design for non-specialist readers
-- **Reproducibility:** Virtual environments, dependency files, and scripted pipelines
-
-## About this site
-
-Built with GitHub Pages. [View the portfolio source on GitHub](https://github.com/yufengsam/data-science-portfolio).
-
-*Last updated December 2026.*
+<section class="shell profile" id="technical-skills" aria-labelledby="yufeng-zhang">
+  <div>
+    <h2 id="yufeng-zhang">About Yufeng</h2>
+    <p>I’m a data science student at the University of Macau. I use Python to prepare, explore, and visualize data, and document my methods so readers can reproduce the analysis.</p>
+  </div>
+  <div>
+    <h3>Technical skills</h3>
+    <dl class="skills">
+      <div><dt>Programming</dt><dd>Python, basic SQL, Git and GitHub</dd></div>
+      <div><dt>Data and statistics</dt><dd>pandas, NumPy, exploratory analysis, regression, hypothesis testing, model evaluation</dd></div>
+      <div><dt>Visualization and reproducibility</dt><dd>Matplotlib, virtual environments, dependency files, scripted pipelines</dd></div>
+    </dl>
+  </div>
+</section>
